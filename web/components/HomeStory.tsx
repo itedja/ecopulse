@@ -21,7 +21,7 @@ export default function HomeStory({ lang }: { lang: Lang }) {
     try { setSaved(localStorage.getItem('ep.city')); } catch { /* private mode */ }
     const el = root.current;
     if (!el || !('IntersectionObserver' in window)) { setNear(true); return; }
-    const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { setNear(true); io.disconnect(); } }, { rootMargin: '800px 0px' });
+    const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { setNear(true); io.disconnect(); } }, { rootMargin: '300px 0px' });
     io.observe(el);
     return () => io.disconnect();
   }, []);
