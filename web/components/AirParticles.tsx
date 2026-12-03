@@ -79,7 +79,8 @@ export default function AirParticles({ city, other, winds, lang }: { city: Story
           if (p.x < -4) p.x = w + 4; else if (p.x > w + 4) p.x = -4;
           if (p.y < -4) p.y = h + 4; else if (p.y > h + 4) p.y = -4;
         }
-        ctx.globalAlpha = p.a * p.life;
+        // Fade in over the top of the section, so the haze rises out of the map instead of starting on a line.
+        ctx.globalAlpha = p.a * p.life * Math.min(1, Math.max(0, p.y / 180));
         ctx.drawImage(sprite, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
       }
       ctx.globalAlpha = 1;
