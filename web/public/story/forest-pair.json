@@ -1,0 +1,19 @@
+{
+  "id": 1393,
+  "lat": -1.79,
+  "lon": 121.76,
+  "province_en": "Central Sulawesi",
+  "province_id": "Sulawesi Tengah",
+  "before_url": "/story/forest-before.jpg",
+  "after_url": "/story/forest-after.jpg",
+  "before_date": "2025-07-09",
+  "after_date": "2026-11-21",
+  "alert_count": 364,
+  "first_detected": "2026-11-02",
+  "attribution": "Contains modified Copernicus Sentinel data 2025, 2026",
+  "_scenes": {
+    "before": "S2B_T51MUU_20250709T021636_L2A",
+    "after": "S2B_T51MUU_20261121T021425_L2A"
+  },
+  "_checked": "reviewed by eye 2026-12-03: clear clearing patches, no cloud"
+}
