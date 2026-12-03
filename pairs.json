@@ -1,0 +1,74 @@
+[
+  {
+    "cluster": {
+      "id": 4945,
+      "grid_lat": -1.16,
+      "grid_lon": 135.86,
+      "province_id": 33,
+      "first_detected": "2026-11-03",
+      "last_detected": "2026-11-03",
+      "alert_count": 473
+    },
+    "before": {
+      "id": "S2C_T53MNU_20260823T012711_L2A",
+      "date": "2026-08-23",
+      "cloud": 0.000725
+    },
+    "after": {
+      "id": "S2C_T53MNU_20261201T012713_L2A",
+      "date": "2026-12-01",
+      "cloud": 0.001775
+    },
+    "loss": 0.4495138888888889,
+    "forestBefore": 0.9629166666666666,
+    "attribution": "Contains modified Copernicus Sentinel data 2026"
+  },
+  {
+    "cluster": {
+      "id": 1393,
+      "grid_lat": -1.79,
+      "grid_lon": 121.76,
+      "province_id": 26,
+      "first_detected": "2026-11-02",
+      "last_detected": "2026-11-18",
+      "alert_count": 364
+    },
+    "before": {
+      "id": "S2B_T51MUU_20250709T021636_L2A",
+      "date": "2025-07-09",
+      "cloud": 0
+    },
+    "after": {
+      "id": "S2B_T51MUU_20261121T021425_L2A",
+      "date": "2026-11-21",
+      "cloud": 0
+    },
+    "loss": 0.08986111111111111,
+    "forestBefore": 0.9629861111111111,
+    "attribution": "Contains modified Copernicus Sentinel data 2025, 2026"
+  },
+  {
+    "cluster": {
+      "id": 5061,
+      "grid_lat": -2.98,
+      "grid_lon": 133.96,
+      "province_id": 34,
+      "first_detected": "2026-11-02",
+      "last_detected": "2026-11-10",
+      "alert_count": 288
+    },
+    "before": {
+      "id": "S2C_T53MLS_20250629T012735_L2A",
+      "date": "2025-06-29",
+      "cloud": 0
+    },
+    "after": {
+      "id": "S2B_T53MLS_20261116T012715_L2A",
+      "date": "2026-11-16",
+      "cloud": 0.02485
+    },
+    "loss": 0.056875,
+    "forestBefore": 0.9914583333333333,
+    "attribution": "Contains modified Copernicus Sentinel data 2025, 2026"
+  }
+]
