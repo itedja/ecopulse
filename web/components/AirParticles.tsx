@@ -59,6 +59,7 @@ export default function AirParticles({ city, other, winds, lang }: { city: Story
       const goal = target.current;
       if (parts.length < goal) for (let i = 0; i < Math.min(60, goal - parts.length); i++) parts.push(spawn(parts.length === 0));
       ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#E9DFC7';   // set every frame: resizing the canvas resets it
       for (let i = parts.length - 1; i >= 0; i--) {
         const p = parts[i];
         if (i >= goal) { p.life -= 0.04; if (p.life <= 0) { parts.splice(i, 1); continue; } }
@@ -79,7 +80,6 @@ export default function AirParticles({ city, other, winds, lang }: { city: Story
       if (!still && visible) raf = requestAnimationFrame(frame);
       else if (still && parts.length !== goal) raf = requestAnimationFrame(frame);   // settle once, then stop
     };
-    ctx.fillStyle = '#E9DFC7';
     const start = () => { if (!raf) raf = requestAnimationFrame(frame); };
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); });
     io.observe(cv);
