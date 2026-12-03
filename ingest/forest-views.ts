@@ -93,7 +93,7 @@ async function search(lon: number, lat: number, from: string, to: string): Promi
     body: JSON.stringify({
       collections: [COLLECTION], intersects: { type: 'Point', coordinates: [lon, lat] },
       datetime: `${from}T00:00:00Z/${to}T23:59:59Z`, query: { 'eo:cloud_cover': { lt: 80 } },
-      sortby: [{ field: 'properties.datetime', direction: 'desc' }], limit: 50,
+      sortby: [{ field: 'properties.eo:cloud_cover', direction: 'asc' }], limit: 50,
     }),
   }, { retries: 2, timeoutMs: 60_000 });
   return ((await res.json()) as { features: Item[] }).features ?? [];
@@ -149,11 +149,18 @@ async function tryScene(item: Item, lon: number, lat: number): Promise<Scene | n
   return { item, date: String(item.properties.datetime).slice(0, 10), cloud, ndviCore: ndvi, rgb, w: vis.w, h: vis.h };
 }
 
-async function firstClear(items: Item[], lon: number, lat: number, warnings: string[]): Promise<Scene | null> {
-  const clearish = items.filter((i) => Number(i.properties['eo:cloud_cover'] ?? 100) < 80).slice(0, SCENES_PER_WINDOW);
+// Scenes are tried clearest-first (by the tile's own cloud figure), then checked over our crop.
+async function firstClear(items: Item[], lon: number, lat: number, warnings: string[], label: string): Promise<Scene | null> {
+  const clearish = items.slice(0, SCENES_PER_WINDOW);
+  const tried: string[] = [];
   for (const it of clearish) {
-    try { const s = await tryScene(it, lon, lat); if (s) return s; } catch (e) { warnings.push(`${it.id}: ${e instanceof Error ? e.message : e}`); }
+    try {
+      const s = await tryScene(it, lon, lat);
+      if (s) return s;
+      tried.push(`${String(it.properties.datetime).slice(0, 10)}:${Math.round(Number(it.properties['eo:cloud_cover']))}%`);
+    } catch (e) { warnings.push(`${it.id}: ${e instanceof Error ? e.message : e}`); tried.push('err'); }
   }
+  console.log(`    ${label}: ${items.length} scenes found, none clear over the crop (${tried.join(' ')})`);
   return null;
 }
 
@@ -166,10 +173,10 @@ async function pairFor(c: Cluster, warnings: string[]): Promise<Pair | null> {
   const lon = Number(c.grid_lon), lat = Number(c.grid_lat);
   const today = iso(new Date());
   // After: the clearest recent image taken after the alerts started.
-  const after = await firstClear(await search(lon, lat, addDays(c.first_detected, 0), today), lon, lat, warnings);
+  const after = await firstClear(await search(lon, lat, addDays(c.first_detected, 10), today), lon, lat, warnings, `${c.id} after`);
   if (!after) { warnings.push(`cluster ${c.id}: no clear recent image`); return null; }
   // Before: the clearest image from 2 to 18 months before the alerts started.
-  const before = await firstClear(await search(lon, lat, addDays(c.first_detected, -540), addDays(c.first_detected, -60)), lon, lat, warnings);
+  const before = await firstClear(await search(lon, lat, addDays(c.first_detected, -540), addDays(c.first_detected, -45)), lon, lat, warnings, `${c.id} before`);
   if (!before) { warnings.push(`cluster ${c.id}: no clear earlier image`); return null; }
   const { forestBefore, loss } = lossShare(before.ndviCore, after.ndviCore);
   console.log(`  cluster ${c.id} (${lat}, ${lon}) ${before.date} → ${after.date}: forest before ${(forestBefore * 100).toFixed(0)}%, cleared ${(loss * 100).toFixed(1)}%`);
@@ -187,11 +194,14 @@ export function attribution(beforeDate: string, afterDate: string): string {
   return `Contains modified Copernicus Sentinel data ${years}`;
 }
 
+// Places with strong alerts that started 1 to 7 months ago: recent enough to matter, old enough
+// that at least one dry-season image after the clearing is likely to exist.
 async function loadClusters(limit: number): Promise<Cluster[]> {
-  const since = addDays(iso(new Date()), -60);
+  const today = iso(new Date());
   const { data, error } = await db().from('deforestation_clusters')
     .select('id, grid_lat, grid_lon, province_id, first_detected, last_detected, alert_count')
-    .gte('last_detected', since).order('alert_count', { ascending: false }).limit(200);
+    .gte('first_detected', addDays(today, -210)).lte('first_detected', addDays(today, -30))
+    .order('alert_count', { ascending: false }).limit(300);
   if (error) throw new Error(`reading clusters: ${error.message}`);
   return spread((data ?? []) as Cluster[], 25, limit);
 }
@@ -200,7 +210,7 @@ async function main() {
   const dry = process.env.DRY_RUN === '1';
   await runJob('forest-views', async () => {
     const warnings: string[] = [];
-    const clusters = await loadClusters(dry ? 12 : 20);
+    const clusters = await loadClusters(dry ? 20 : 30);
     console.log(`  ${clusters.length} candidate places`);
     const pairs: Pair[] = [];
     for (const c of clusters) {
