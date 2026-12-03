@@ -56,6 +56,12 @@ export default function AirParticles({ city, other, winds, lang }: { city: Story
       w = cv.clientWidth; h = cv.clientHeight;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // After a rotation or window resize, scatter any dots left outside the new edges back inside,
+      // instead of letting them pile up along one side.
+      for (const p of parts) {
+        if (p.x < -4 || p.x > w + 4) p.x = Math.random() * w;
+        if (p.y < -4 || p.y > h + 4) p.y = Math.random() * h;
+      }
     };
     resize();
     const ro = new ResizeObserver(resize); ro.observe(cv);
