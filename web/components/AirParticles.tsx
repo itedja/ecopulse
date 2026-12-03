@@ -42,9 +42,16 @@ export default function AirParticles({ city, other, winds, lang }: { city: Story
     const parts: P[] = [];
     const pointer = { x: -9999, y: -9999, on: false };
     const spawn = (anywhere: boolean): P => ({
-      x: Math.random() * w, y: Math.random() * h, vx: 0, vy: 0, r: 1 + Math.random() * 1.8, a: 0.4 + Math.random() * 0.5,
+      x: Math.random() * w, y: Math.random() * h, vx: 0, vy: 0, r: 2.5 + Math.random() * 5.5, a: 0.18 + Math.random() * 0.32,
       life: anywhere ? 1 : 0,
     });
+    // One soft, blurred speck of dust, drawn once and reused: haze rather than sharp stars.
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = 64;
+    const sctx = sprite.getContext('2d')!;
+    const g = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(214, 196, 160, 1)'); g.addColorStop(0.35, 'rgba(196, 176, 140, 0.55)'); g.addColorStop(1, 'rgba(180, 160, 128, 0)');
+    sctx.fillStyle = g; sctx.fillRect(0, 0, 64, 64);
     const resize = () => {
       w = cv.clientWidth; h = cv.clientHeight;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
@@ -59,7 +66,6 @@ export default function AirParticles({ city, other, winds, lang }: { city: Story
       const goal = target.current;
       if (parts.length < goal) for (let i = 0; i < Math.min(60, goal - parts.length); i++) parts.push(spawn(parts.length === 0));
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = '#E9DFC7';   // set every frame: resizing the canvas resets it
       for (let i = parts.length - 1; i >= 0; i--) {
         const p = parts[i];
         if (i >= goal) { p.life -= 0.04; if (p.life <= 0) { parts.splice(i, 1); continue; } }
@@ -67,14 +73,14 @@ export default function AirParticles({ city, other, winds, lang }: { city: Story
         if (!still) {
           const dx = p.x - pointer.x, dy = p.y - pointer.y, dist2 = dx * dx + dy * dy;
           if (pointer.on && dist2 < 110 * 110) { const f = (1 - Math.sqrt(dist2) / 110) * 2.4; const dd = Math.sqrt(dist2) || 1; p.vx += (dx / dd) * f; p.vy += (dy / dd) * f; }
-          p.vx = p.vx * 0.9 + (d.dx + (Math.random() - 0.5) * 0.5) * 0.1 * (0.6 + p.r / 2);
-          p.vy = p.vy * 0.9 + (d.dy + (Math.random() - 0.5) * 0.5) * 0.1 * (0.6 + p.r / 2);
+          p.vx = p.vx * 0.9 + (d.dx + (Math.random() - 0.5) * 0.5) * 0.1 * (0.5 + p.r / 8);
+          p.vy = p.vy * 0.9 + (d.dy + (Math.random() - 0.5) * 0.5) * 0.1 * (0.5 + p.r / 8);
           p.x += p.vx; p.y += p.vy;
           if (p.x < -4) p.x = w + 4; else if (p.x > w + 4) p.x = -4;
           if (p.y < -4) p.y = h + 4; else if (p.y > h + 4) p.y = -4;
         }
         ctx.globalAlpha = p.a * p.life;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        ctx.drawImage(sprite, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
       }
       ctx.globalAlpha = 1;
       if (!still && visible) raf = requestAnimationFrame(frame);

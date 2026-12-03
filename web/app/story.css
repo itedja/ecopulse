@@ -3,11 +3,15 @@
 .st-wait { height: 100dvh; }
 
 .st-story { position: relative; }
-.st-sticky { position: sticky; top: 0; height: 100dvh; z-index: 0; }
+.st-sticky { position: sticky; top: 60px; height: calc(100dvh - 60px); z-index: 0; }   /* below the sticky site header */
+/* The map melts into the night colour at its lower edge, so the story flows into the air section
+   instead of ending on a hard line. */
+.st-sticky::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(15, 24, 48, 0), #0F1830 92%); }
 /* .st-sticky prefix beats maplibre-gl.css, which sets .maplibregl-map { position: relative } */
 .st-sticky .st-map { position: absolute; inset: 0; background: #22355F; }
-.st-steps { position: relative; z-index: 1; margin-top: -100dvh; pointer-events: none; }
-.st-step { min-height: 100dvh; display: flex; align-items: flex-end; padding: 0 12px 28px; }
+.st-steps { position: relative; z-index: 1; margin-top: calc(60px - 100dvh); pointer-events: none; }
+.st-step { min-height: calc(100dvh - 60px); display: flex; align-items: flex-end; padding: 0 12px 28px; }
 .st-step:first-child { min-height: 110dvh; }
 .st-card { pointer-events: auto; max-width: 440px; width: 100%; background: rgba(15, 24, 48, 0.9); border: 1px solid #2A3A63;
   border-radius: 18px; padding: 18px 18px 16px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
@@ -41,7 +45,9 @@
 @media (prefers-reduced-motion: reduce) { .fv-loading { animation: none; } }
 
 /* The air you breathe */
-.ap { position: relative; min-height: 88dvh; display: flex; align-items: flex-end; overflow: hidden; background: radial-gradient(120% 80% at 50% 0%, #1D2B4D, #0F1830 70%); }
+/* Starts in the same night colour the map fades into; the text is on screen as soon as the dots are. */
+.ap { position: relative; min-height: calc(100dvh - 60px); display: flex; align-items: flex-end; overflow: hidden;
+  background: linear-gradient(to bottom, #0F1830, #16213D 45%, #0F1830); }
 .ap-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
 .ap-text { position: relative; margin: 16px; padding: 22px 20px 20px; max-width: 520px; pointer-events: none;
   background: rgba(15, 24, 48, 0.78); border: 1px solid #22355F; border-radius: 18px; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
@@ -57,5 +63,5 @@
 .ap-btn[aria-pressed='true'] { background: #F4F1EA; color: #0F1830; }
 .ap-note { margin: 16px 0 4px; font-size: 12px; line-height: 1.5; color: #9AA6C2; max-width: 440px; }
 .ap-src { margin: 0; font-size: 12px; color: #9AA6C2; }
-@media (min-width: 900px) { .ap-text { margin: 48px; padding: 32px; } .ap-num b { font-size: 120px; } }
+@media (min-width: 900px) { .ap { align-items: center; } .ap-text { margin: 0 0 0 48px; padding: 32px; } .ap-num b { font-size: 120px; } }
 

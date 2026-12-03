@@ -50,8 +50,10 @@ export default function StoryMap({ steps, fires, forest, cities, label }: Props)
       const ml = (await import('maplibre-gl')).default;
       await import('maplibre-gl/dist/maplibre-gl.css');
       if (cancelled || !box.current) return;
-      const m = new ml.Map({ container: box.current, style: STYLE, interactive: false, attributionControl: { compact: true },
+      const m = new ml.Map({ container: box.current, style: STYLE, interactive: false, attributionControl: false,
         bounds: INDONESIA, fitBoundsOptions: { padding: 24 }, maxPitch: 60 });
+      // Credit in the top corner, clear of the text cards and of the fade at the bottom.
+      m.addControl(new ml.AttributionControl({ compact: true }), 'top-right');
       map.current = m;
       const ro = new ResizeObserver(() => m.resize());
       ro.observe(box.current);
