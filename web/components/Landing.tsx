@@ -9,6 +9,7 @@ import MiniMap from '@/components/MiniMap';
 import CountUp from '@/components/CountUp';
 import { worthShowing } from '@/lib/stats';
 import NewsCarousel from '@/components/NewsCarousel';
+import HomeStory from '@/components/HomeStory';
 import { storiesFor } from '@/lib/news';
 
 const REFRESH_MS = 2 * 60_000;
@@ -146,6 +147,8 @@ export default function Landing() {
       </section>
 
       <NewsCarousel stories={live ? storiesFor(live.news, lang) : liveConfigured ? null : []} lang={lang} now={now} />
+
+      {liveConfigured && <HomeStory lang={lang} />}
 
       <section className="lp-wrap">
         <div className="lp-worst">

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Landing from '@/components/Landing';
 import './landing.css';
+import './story.css';
 
 export const metadata: Metadata = {
   title: 'EcoPulse Indonesia: udara, api, dan hutan Indonesia secara langsung',

@@ -73,9 +73,11 @@ export function cleanest(cities: StoryCity[]): StoryCity | null {
   return cities.filter((c) => c.pm25 != null && c.stations > 0).sort((a, b) => (a.pm25 ?? 0) - (b.pm25 ?? 0))[0] ?? null;
 }
 
-// The before/after pair. Until the weekly job is publishing, the preview reads a reviewed pair
-// from a file in the site itself.
+// The newest approved before/after pair. Until the first pair has been approved in the database,
+// the page uses the one pair reviewed by hand, kept as a file in the site.
 async function loadPair(): Promise<ForestPair | null> {
+  const { data, error } = await db.from('forest_views_public').select('*').order('rank').limit(1).maybeSingle();
+  if (!error && data) return data as ForestPair;
   try {
     const r = await fetch('/story/forest-pair.json', { cache: 'no-store' });
     return r.ok ? ((await r.json()) as ForestPair) : null;

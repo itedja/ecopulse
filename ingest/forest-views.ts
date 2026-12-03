@@ -203,7 +203,11 @@ async function loadClusters(limit: number): Promise<Cluster[]> {
     .gte('first_detected', addDays(today, -210)).lte('first_detected', addDays(today, -30))
     .order('alert_count', { ascending: false }).limit(300);
   if (error) throw new Error(`reading clusters: ${error.message}`);
-  return spread((data ?? []) as Cluster[], 25, limit);
+  // Skip places that already have a pair from the last 90 days (waiting, shown or turned down).
+  const { data: seen } = await db().from('forest_views').select('lat, lon').gte('created_at', addDays(today, -90));
+  const done = new Set((seen ?? []).map((r) => `${Number(r.lat)},${Number(r.lon)}`));
+  const fresh = ((data ?? []) as Cluster[]).filter((c) => !done.has(`${Number(c.grid_lat)},${Number(c.grid_lon)}`));
+  return spread(fresh, 25, limit);
 }
 
 async function main() {
@@ -232,7 +236,28 @@ async function main() {
       console.log(`  dry run: ${pairs.length} pairs written to forest-views-out/`);
       return { rows: pairs.length, partial: warnings.length ? warnings.slice(0, 10).join(' | ') : undefined };
     }
-    throw new Error('publishing is not switched on yet (needs migration 021)');
+    // Publish: upload both pictures and add the pair as 'pending'. Nothing shows on the site until a
+    // person sets it to 'approved'.
+    const base = `${process.env.SUPABASE_URL!.replace(/\/$/, '')}/storage/v1/object/public/forest-views`;
+    let added = 0;
+    for (const p of pairs) {
+      const key = `${p.cluster.grid_lat}_${p.cluster.grid_lon}_${p.after.date}`.replace(/[^0-9_.-]/g, '');
+      const [b, a] = await Promise.all([jpeg(p.before), jpeg(p.after)]);
+      for (const [name, buf] of [[`${key}-before.jpg`, b], [`${key}-after.jpg`, a]] as const) {
+        const { error } = await db().storage.from('forest-views').upload(name, buf, { contentType: 'image/jpeg', upsert: true, cacheControl: '31536000' });
+        if (error) throw new Error(`uploading ${name}: ${error.message}`);
+      }
+      const { error, count } = await db().from('forest_views').upsert({
+        cluster_id: p.cluster.id, lat: p.cluster.grid_lat, lon: p.cluster.grid_lon, province_id: p.cluster.province_id,
+        before_url: `${base}/${key}-before.jpg`, after_url: `${base}/${key}-after.jpg`,
+        before_date: p.before.date, after_date: p.after.date, before_scene: p.before.item.id, after_scene: p.after.item.id,
+        loss_share: p.loss, forest_before: p.forestBefore, alert_count: p.cluster.alert_count, first_detected: p.cluster.first_detected,
+      }, { onConflict: 'lat,lon,after_scene', ignoreDuplicates: true, count: 'exact' });
+      if (error) throw new Error(`saving pair: ${error.message}`);
+      added += count ?? 0;
+    }
+    console.log(`  ${added} new pairs waiting for review`);
+    return { rows: added, partial: warnings.length ? warnings.slice(0, 10).join(' | ') : undefined };
   });
 }
 

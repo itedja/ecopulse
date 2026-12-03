@@ -1,9 +1,6 @@
 /* Scroll story, air particles and forest reveal. Night-indigo ground; data colours only for data. */
-.st { background: #0F1830; color: #F4F1EA; min-height: 100dvh; }
-.st .st-top { background: #0F1830; border-bottom-color: #22355F; }
-.st .brand { color: #F4F1EA; }
-.st-preview { margin: 0; padding: 8px 16px; font-size: 12px; color: #C9D0E0; background: #17243F; text-align: center; }
-.st-loading { padding: 80px 20px; text-align: center; color: #C9D0E0; }
+.st { background: #0F1830; color: #F4F1EA; margin-top: 24px; }
+.st-wait { height: 100dvh; }
 
 .st-story { position: relative; }
 .st-sticky { position: sticky; top: 0; height: 100dvh; z-index: 0; }
@@ -62,4 +59,3 @@
 .ap-src { margin: 0; font-size: 12px; color: #9AA6C2; }
 @media (min-width: 900px) { .ap-text { margin: 48px; padding: 32px; } .ap-num b { font-size: 120px; } }
 
-.st-end { padding: 32px 20px 48px; display: flex; justify-content: center; }
