@@ -42,7 +42,7 @@ export default function AirParticles({ city, other, winds, lang }: { city: Story
     const parts: P[] = [];
     const pointer = { x: -9999, y: -9999, on: false };
     const spawn = (anywhere: boolean): P => ({
-      x: Math.random() * w, y: Math.random() * h, vx: 0, vy: 0, r: 0.7 + Math.random() * 1.6, a: 0.25 + Math.random() * 0.55,
+      x: Math.random() * w, y: Math.random() * h, vx: 0, vy: 0, r: 1 + Math.random() * 1.8, a: 0.4 + Math.random() * 0.5,
       life: anywhere ? 1 : 0,
     });
     const resize = () => {

@@ -40,7 +40,7 @@ export function trimmedBounds(points: LngLat[], keep = 0.9): Bounds | null {
 
 // Particles drawn for a PM2.5 reading. The same scale is used for every city on the page, so two
 // readings can be compared by eye. The scale itself has no meaning beyond that, and the page says so.
-export const PER_UGM3 = 20;
+export const PER_UGM3 = 30;
 export const MAX_PARTICLES = 4000;
 export function particleCount(pm25: number | null, perUgm3 = PER_UGM3): number {
   if (pm25 == null || !Number.isFinite(pm25) || pm25 <= 0) return 0;
@@ -135,10 +135,10 @@ export const S = {
     s1t: (p: string, n: string) => `${p} paling banyak: ${n} titik api.`,
     s1b: 'Asap dari sini bisa terbawa angin ratusan kilometer, sampai ke kota lain.',
     s2t: (p: string, n: string) => `${p}: ${n} peringatan kehilangan hutan.`,
-    s2b: 'Titik cokelat adalah tempat satelit Global Forest Watch melihat tutupan pohon hilang dalam minggu-minggu terakhir.',
+    s2b: 'Titik cokelat muda adalah tempat satelit Global Forest Watch melihat tutupan pohon hilang dalam minggu-minggu terakhir.',
     s3t: (c: string) => `Lalu, udara di ${c}.`,
     s3b: 'Gulir sedikit lagi untuk melihat udara yang Anda hirup.',
-    src0: 'NASA FIRMS, 7 hari terakhir', src2: 'Global Forest Watch, peringatan berkeyakinan tertinggi',
+    src0: 'NASA FIRMS, 7 hari terakhir', src2: 'Global Forest Watch, minggu data satelit terbaru; titik: 90 hari terakhir',
     // forest reveal
     fvTitle: 'Sebelum dan sesudah, dari luar angkasa', fvHint: 'Usap gambar untuk melihat sebelumnya',
     fvBefore: 'Sebelum', fvAfter: 'Sesudah', fvAlerts: (n: string, d: string) => `${n} peringatan Global Forest Watch sejak ${d}.`,
@@ -160,10 +160,10 @@ export const S = {
     s1t: (p: string, n: string) => `${p} has the most: ${n} hotspots.`,
     s1b: 'Smoke from here can travel hundreds of kilometres on the wind, into other cities.',
     s2t: (p: string, n: string) => `${p}: ${n} forest-loss alerts.`,
-    s2b: 'Brown dots are places where Global Forest Watch satellites saw tree cover disappear in recent weeks.',
+    s2b: 'Light-brown dots are places where Global Forest Watch satellites saw tree cover disappear in recent weeks.',
     s3t: (c: string) => `And the air in ${c}.`,
     s3b: 'Scroll a little more to see the air you breathe.',
-    src0: 'NASA FIRMS, last 7 days', src2: 'Global Forest Watch, highest-confidence alerts',
+    src0: 'NASA FIRMS, last 7 days', src2: 'Global Forest Watch, latest week of satellite data; dots: last 90 days',
     fvTitle: 'Before and after, from space', fvHint: 'Rub the picture to see before',
     fvBefore: 'Before', fvAfter: 'After', fvAlerts: (n: string, d: string) => `${n} Global Forest Watch alerts since ${d}.`,
     fvNote: 'The pictures show that tree cover was lost. They do not show why, or whether the clearing was allowed.',

@@ -38,7 +38,7 @@ export default function Lab() {
       body: <><h2>{t.s1t(pname(data.mostFires), fmt(data.mostFires.fires_7d))}</h2><p>{t.s1b}</p><p className="st-src">{t.src0}</p></>,
     });
     if (data.mostForest?.bounds) out.push({
-      id: 'forest', shot: { kind: 'bounds', bounds: data.mostForest.bounds, pitch: 50, bearing: 14 }, show: { fires: 0.25, cities: 0, forest: 1 },
+      id: 'forest', shot: { kind: 'bounds', bounds: data.mostForest.bounds, pitch: 50, bearing: 14 }, show: { fires: 0, cities: 0, forest: 1 },
       body: <><h2>{t.s2t(pname(data.mostForest), fmt(data.mostForest.forest_alerts_7d ?? 0))}</h2><p>{t.s2b}</p><p className="st-src">{t.src2}</p></>,
     });
     if (data.pair) out.push({

@@ -64,7 +64,7 @@ export default function StoryMap({ steps, fires, forest, cities, label }: Props)
         const empty = { type: 'FeatureCollection' as const, features: [] };
         for (const id of ['fires', 'forest', 'cities', 'focus']) m.addSource(id, { type: 'geojson', data: empty });
         m.addLayer({ id: 'forest', type: 'circle', source: 'forest', paint: {
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 2, 9, 6], 'circle-color': '#C48A52', 'circle-opacity': 0,
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 2, 9, 6], 'circle-color': '#D8B48A', 'circle-stroke-color': '#0F1830', 'circle-stroke-width': 1, 'circle-opacity': 0,
           'circle-opacity-transition': { duration: 600 } } });
         m.addLayer({ id: 'fires', type: 'circle', source: 'fires', paint: {
           'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 2.2, 9, 5], 'circle-color': '#F0894F', 'circle-opacity': 0.9,

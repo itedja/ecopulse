@@ -13,8 +13,8 @@ test('the camera box ignores stray points and never zooms closer than about 40 k
 });
 
 test('dots are proportional to PM2.5 on one scale, with a cap that the page admits to', () => {
-  assert.equal(particleCount(10), 200);
-  assert.equal(particleCount(50), 1000);
+  assert.equal(particleCount(10), 300);
+  assert.equal(particleCount(50), 1500);
   assert.equal(particleCount(50) / particleCount(10), 5);
   assert.equal(particleCount(500), 4000);
   assert.equal(particlesCapped(500), true);
