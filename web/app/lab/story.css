@@ -7,7 +7,8 @@
 
 .st-story { position: relative; }
 .st-sticky { position: sticky; top: 0; height: 100dvh; z-index: 0; }
-.st-map { position: absolute; inset: 0; background: #22355F; }
+/* .st-sticky prefix beats maplibre-gl.css, which sets .maplibregl-map { position: relative } */
+.st-sticky .st-map { position: absolute; inset: 0; background: #22355F; }
 .st-steps { position: relative; z-index: 1; margin-top: -100dvh; pointer-events: none; }
 .st-step { min-height: 100dvh; display: flex; align-items: flex-end; padding: 0 12px 28px; }
 .st-step:first-child { min-height: 110dvh; }
