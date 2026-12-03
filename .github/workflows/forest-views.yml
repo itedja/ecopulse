@@ -1,0 +1,32 @@
+name: Forest views (satellite before/after)
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only make the pictures for review (do not publish)'
+        default: '1'
+concurrency:
+  group: forest-views
+jobs:
+  views:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsx ingest/forest-views.ts
+      - if: always() && inputs.dry_run == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: forest-views
+          path: forest-views-out/
+          if-no-files-found: ignore
+          retention-days: 7
