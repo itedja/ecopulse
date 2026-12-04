@@ -96,8 +96,13 @@ export default function AirBody({ city, other, lang }: { city: StoryCity; other:
     const resize = () => { const w = cv.clientWidth; s = w / 360; cv.width = Math.round(w * dpr); cv.height = Math.round(460 * s * dpr); ctx.setTransform(dpr * s, 0, 0, dpr * s, 0, 0); };
     resize();
     const ro = new ResizeObserver(resize); ro.observe(cv);
-    const outsideTarget = () => Math.min(900, Math.round(level.current * 5));
-    const spawn = (): Dot => ({ x: Math.random() * 110 - 10, y: 50 + Math.random() * 170, vx: 0, vy: 0, stage: 0, path: AIRWAY, k: 0, life: 1, r: 0.8 + Math.random() * 1.4, blood: Math.random() < 0.15 });
+    const outsideTarget = () => Math.min(700, Math.round(level.current * 4));
+    // A soft cloud of air in front of the face (normal spread around a centre), thinning at its edges.
+    const gauss = () => { let u = 0; for (let j = 0; j < 4; j++) u += Math.random(); return (u - 2) / 0.58; };
+    const CLOUD = { x: 70, y: 128, sx: 34, sy: 46 };
+    const place = (d: { x: number; y: number }) => { d.x = CLOUD.x + gauss() * CLOUD.sx; d.y = CLOUD.y + gauss() * CLOUD.sy; };
+    const spawn = (): Dot => { const d: Dot = { x: 0, y: 0, vx: 0, vy: 0, stage: 0, path: AIRWAY, k: 0, life: 1, r: 0.7 + Math.random() * 1.2, blood: Math.random() < 0.15 }; place(d); return d; };
+    const edgeFade = (d: Dot) => { const q = ((d.x - CLOUD.x) / (CLOUD.sx * 2.2)) ** 2 + ((d.y - CLOUD.y) / (CLOUD.sy * 2.2)) ** 2; return Math.max(0, 1 - q); };
     const lungPoint = (): [number, number] => {
       const lung = Math.random() < 0.5 ? LUNG_L : LUNG_R; const a = Math.random() * Math.PI * 2, rr = Math.sqrt(Math.random());
       return [lung.cx + Math.cos(a) * lung.rx * rr, lung.cy + Math.sin(a) * lung.ry * rr];
@@ -123,10 +128,10 @@ export default function AirBody({ city, other, lang }: { city: StoryCity; other:
           const pull = inh > 0 && dist < 90 ? (inh * 40) / dist : 0;
           d.vx = d.vx * 0.92 + (Math.sin(clock * 0.7 + d.y) * 4 + dx * pull) * dt;
           d.vy = d.vy * 0.92 + (Math.cos(clock * 0.5 + d.x) * 4 + dy * pull) * dt;
+          if (d.x > 118 && !(pull > 0)) d.vx -= (d.x - 118) * 0.6 * dt;   // the face is not a wall: a soft push back
           d.x += d.vx; d.y += d.vy;
-          if (d.x > 128) d.x = 128;
           if (dist < 7 && inh > 0) { d.stage = 1; d.k = 0; }
-          if (d.x < -20 || d.y < 20 || d.y > 260) { d.x = Math.random() * 100; d.y = 50 + Math.random() * 170; }
+          if (edgeFade(d) <= 0 || d.x > 150) place(d);
         } else if (d.stage === 1) {
           d.k += dt * 0.9;
           [d.x, d.y] = along(AIRWAY, d.k);
@@ -143,7 +148,7 @@ export default function AirBody({ city, other, lang }: { city: StoryCity; other:
           d.life -= dt * 0.25;                                   // settles in the lung, slowly fades
           if (d.life <= 0) { dots.splice(i, 1); continue; }
         }
-        ctx.globalAlpha = (d.stage === 0 ? 0.55 : 0.9) * Math.max(0, d.life);
+        ctx.globalAlpha = (d.stage === 0 ? 0.6 * edgeFade(d) : 0.9) * Math.max(0, d.life);
         ctx.fillStyle = d.stage === 3 ? '#F07D6A' : d.stage === 0 ? '#D8CBB0' : '#F0C98A';
         ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
       }
@@ -156,7 +161,7 @@ export default function AirBody({ city, other, lang }: { city: StoryCity; other:
       // A still picture: dots outside, along the airway and in the lungs, nothing moving.
       for (let i = 0; i < outsideTarget(); i++) dots.push(spawn());
       ctx.fillStyle = '#D8CBB0';
-      for (const d of dots) { ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill(); }
+      for (const d of dots) { ctx.globalAlpha = 0.6 * edgeFade(d); ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill(); }
       ctx.fillStyle = '#F0C98A';
       for (let i = 0; i < Math.min(160, outsideTarget() / 3); i++) { const [x, y] = Math.random() < 0.3 ? along(AIRWAY, Math.random()) : lungPoint(); ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.arc(x, y, 1.2, 0, Math.PI * 2); ctx.fill(); }
     } else raf = requestAnimationFrame(frame);
