@@ -288,6 +288,10 @@ export default function Home() {
             {data.cities.map((c) => <option key={c.slug} value={c.slug}>{name(c)}</option>)}
           </select>
         </label>
+        <a className="icon-btn today-btn" href="/hari-ini" aria-label={t.today} title={t.today}>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          <span className="today-label">{t.today}</span>
+        </a>
         <button className="icon-btn" onClick={locate} disabled={locState === 'busy'} aria-label={locState === 'busy' ? t.locating : t.locate} title={t.locate}>
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="3" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" /></svg>
         </button>

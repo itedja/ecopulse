@@ -4,6 +4,7 @@ import { supabase, supabaseConfigured, type City, type CityAq, type Forecast } f
 import { T, type Lang, cityTimeZone, hhmm } from '@/lib/i18n';
 import { category, advice, cleanestWindow, calibrateForecast, isNextLocalDay, type Category } from '@/lib/aqi';
 import { upwindFires, compass } from '@/lib/smoke';
+import { isInstalledApp } from '@/lib/handoff';
 import { W, fmt, localDay, partOfDay, resolve, tally, type Guess, type Logged, type Pick, type Snapshot } from '@/lib/today';
 
 const REFRESH_MS = 5 * 60_000;
@@ -49,6 +50,7 @@ export default function Today() {
   const [last, setLast] = useState<{ kind: 'done'; entry: Logged } | { kind: 'unknown' } | null>(null);
   const [snaps, setSnaps] = useState<Snapshot[]>([]);
   const [now, setNow] = useState(() => Date.now());
+  const [installed, setInstalled] = useState(false);   // home-screen app: stay inside the app
   const t = T[lang];
   const w = W[lang];
 
@@ -58,6 +60,7 @@ export default function Today() {
     setSaved(readJson<string[]>('ep.places', []));
     setGuess(readJson<Guess | null>('ep.guess', null));
     setLog(readJson<Logged[]>('ep.guessLog', []));
+    setInstalled(isInstalledApp());
   }, []);
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
@@ -133,11 +136,19 @@ export default function Today() {
   return (
     <div className="td">
       <header className="topbar">
-        <a className="brand brand-home" href="/">
-          <span className="brand-mark" aria-hidden="true" />
-          <span className="brand-name">EcoPulse</span>
-          <span className="brand-sub">Indonesia</span>
-        </a>
+        {installed ? (
+          <div className="brand">
+            <span className="brand-mark" aria-hidden="true" />
+            <span className="brand-name">EcoPulse</span>
+            <span className="brand-sub">Indonesia</span>
+          </div>
+        ) : (
+          <a className="brand brand-home" href="/">
+            <span className="brand-mark" aria-hidden="true" />
+            <span className="brand-name">EcoPulse</span>
+            <span className="brand-sub">Indonesia</span>
+          </a>
+        )}
         <label className="city-select">
           <span className="sr-only">{t.city}</span>
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>

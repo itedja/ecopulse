@@ -44,7 +44,11 @@ export default function Landing() {
     try { const l = localStorage.getItem('ep.lang'); if (l === 'en' || l === 'id') setLang(l); } catch { /* private mode */ }
     setDev(detect());
     const onPrompt = (e: Event) => { e.preventDefault(); setInstallEvt(e as BeforeInstall); };
-    const onInstalled = () => { setInstalled(true); setInstallEvt(null); };
+    const onInstalled = () => { setInstalled(true); setInstallEvt(null); try { localStorage.setItem('ep.installed', '1'); } catch { /* private mode */ } };
+    // Chrome and Edge can say whether this site's app is already installed. Elsewhere, remember an install made here.
+    const nav = navigator as Navigator & { getInstalledRelatedApps?: () => Promise<unknown[]> };
+    if (nav.getInstalledRelatedApps) nav.getInstalledRelatedApps().then((apps) => setInstalled(apps.length > 0)).catch(() => {});
+    else { try { if (localStorage.getItem('ep.installed') === '1') setInstalled(true); } catch { /* private mode */ } }
     window.addEventListener('beforeinstallprompt', onPrompt);
     window.addEventListener('appinstalled', onInstalled);
     return () => { window.removeEventListener('beforeinstallprompt', onPrompt); window.removeEventListener('appinstalled', onInstalled); };
@@ -120,7 +124,8 @@ export default function Landing() {
           <button aria-pressed={lang === 'en'} onClick={() => chooseLang('en')}>EN</button>
           <button aria-pressed={lang === 'id'} onClick={() => chooseLang('id')}>ID</button>
         </div>
-        {!dev.standalone && <a className="lp-btn lp-btn-dark lp-top-cta" href="#get">{t.nav.get}</a>}
+        {!dev.standalone && (installed ? <a className="lp-btn lp-btn-dark lp-top-cta" href="/hari-ini">{t.nav.open}</a>
+          : <a className="lp-btn lp-btn-dark lp-top-cta" href="#get">{t.nav.get}</a>)}
       </header>
 
       <section className="lp-hero">
@@ -134,7 +139,8 @@ export default function Landing() {
           <p className="lp-lede">{t.lede}</p>
           <div className="lp-ctas">
             <a className="lp-btn lp-btn-light" href="/app">{t.ctaMap}</a>
-            {!dev.standalone && <a className="lp-btn lp-btn-ghost" href="#get">{t.ctaApp}</a>}
+            {!dev.standalone && (installed ? <a className="lp-btn lp-btn-ghost" href="/hari-ini">{t.nav.open}</a>
+              : <a className="lp-btn lp-btn-ghost" href="#get">{t.ctaApp}</a>)}
           </div>
         </div>
         <div className="lp-hero-stats" data-n={showReports ? 4 : 3}>
@@ -166,7 +172,7 @@ export default function Landing() {
       </section>
 
 
-      {!dev.standalone && <section id="get" className="lp-wrap">
+      {!dev.standalone && !installed && <section id="get" className="lp-wrap">
         <div className="lp-get">
           <h2>{t.getTitle}</h2>
           <p>{t.getSub}</p>
@@ -174,7 +180,7 @@ export default function Landing() {
             {(dev.os !== 'ios') && (
               <div className="lp-get-col">
                 <span className="lp-get-label">{t.android}</span>
-                {dev.standalone || installed ? <a className="lp-btn lp-btn-light" href="/app">{t.installed}</a>
+                {dev.standalone || installed ? <a className="lp-btn lp-btn-light" href="/hari-ini">{t.installed}</a>
                   : installEvt ? <button className="lp-btn lp-btn-light" onClick={install}>{t.install}</button>
                   : dev.os === 'android' && dev.inApp ? <a className="lp-btn lp-btn-light" href={chromeIntent()}>{t.openChrome}</a>
                   : <p className="lp-get-note">{t.androidManual}</p>}

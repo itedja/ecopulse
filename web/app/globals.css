@@ -377,3 +377,11 @@ button { font: inherit; color: inherit; }
 .src dt { color: var(--muted, #5A6072); font-size: 13px; padding-top: 2px; }
 .src dd { margin: 0; }
 @media (max-width: 560px) { .src dl { grid-template-columns: 1fr; gap: 0; } .src dt { margin-top: 10px; } }
+
+/* "Today" button in the map's top bar: an icon on phones, icon + word on wider screens. */
+.today-btn { text-decoration: none; }
+.today-label { display: none; }
+@media (min-width: 900px) {
+  .today-btn { width: auto; flex: 0 0 auto; gap: 6px; padding: 0 12px; font-size: 14px; font-weight: 600; }
+  .today-label { display: inline; }
+}

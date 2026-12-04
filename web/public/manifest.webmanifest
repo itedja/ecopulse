@@ -4,17 +4,44 @@
   "short_name": "EcoPulse",
   "description": "Kualitas udara, titik api, kehilangan hutan, dan laporan warga di seluruh Indonesia.",
   "lang": "id",
-  "start_url": "/app",
+  "start_url": "/hari-ini",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#F4F5F7",
   "theme_color": "#0F1830",
-  "categories": ["weather", "news", "utilities"],
+  "categories": [
+    "weather",
+    "news",
+    "utilities"
+  ],
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://www.ecopulseindonesia.com/manifest.webmanifest"
+    }
   ]
 }
