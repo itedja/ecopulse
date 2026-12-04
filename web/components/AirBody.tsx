@@ -245,7 +245,7 @@ export default function AirBody({ city, other, lang }: { city: StoryCity; other:
             <div className="ab-legend">
               <span><b>{t.now}</b> {shown.pm25 != null ? fmt(shown.pm25) : '–'} µg/m³</span>
               <span className="ab-whol"><i /> {t.who}: {WHO_24H} µg/m³</span>
-              <span className="ab-whol ab-natl"><i /> {t.national}: {NATIONAL_24H} µg/m³ (<a href={NATIONAL_URL} target="_blank" rel="noopener noreferrer">{t.nationalSrc}</a>)</span>
+              <span className="ab-whol ab-natl"><i /><span>{t.national}: {NATIONAL_24H} µg/m³ · <a href={NATIONAL_URL} target="_blank" rel="noopener noreferrer">{t.nationalSrc}</a></span></span>
             </div>
             {shown.pm25 != null && <p className="ab-vs">{shown.pm25 > NATIONAL_24H ? t.above : t.below}</p>}
             <p className="ab-small">{t.whoNote}</p>

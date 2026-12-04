@@ -115,3 +115,4 @@
 .ab-natl i { width: 3px !important; background: #F0894F !important; }
 .ab-natl a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .ab-vs { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: #F4F1EA; }
+.ab-whol { align-items: flex-start; } .ab-whol i { flex: none; margin-top: 2px; }
