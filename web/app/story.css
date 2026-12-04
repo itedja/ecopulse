@@ -65,3 +65,47 @@
 .ap-src { margin: 0; font-size: 12px; color: #9AA6C2; }
 @media (min-width: 900px) { .ap { align-items: center; } .ap-text { margin: 0 0 0 48px; padding: 32px; } .ap-num b { font-size: 120px; } }
 
+
+/* What the air does to your body */
+.ab { background: linear-gradient(to bottom, #0F1830, #142041 50%, #0F1830); color: #F4F1EA; padding: 40px 20px 48px; }
+.ab-grid { max-width: 1120px; margin: 0 auto; display: grid; gap: 24px; }
+.ab-eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #F0894F; }
+.ab h2 { font: 400 28px/1.2 var(--display); margin: 0 0 4px; }
+.ab-num { margin: 0; display: flex; align-items: baseline; gap: 10px; }
+.ab-num b { font: 300 76px/1 var(--display); letter-spacing: -0.03em; }
+.ab-num span { font-size: 14px; color: #C9D0E0; }
+.ab-cat { display: inline-block; margin: 10px 0 6px; padding: 5px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+.ab-meta { margin: 0 0 12px; font-size: 13px; color: #C9D0E0; }
+.ab-btn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #F4F1EA; background: transparent; color: #F4F1EA; font-size: 14px; font-weight: 600; cursor: pointer; }
+.ab-btn[aria-pressed='true'] { background: #F4F1EA; color: #0F1830; }
+.ab-body { position: relative; margin: 0 auto; width: 100%; max-width: 380px; }
+.ab-svg, .ab-canvas { display: block; width: 100%; }
+.ab-canvas { position: absolute; inset: 0; height: auto; aspect-ratio: 360 / 460; pointer-events: none; }
+.ab-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ab-steps button { width: 100%; text-align: left; display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px;
+  border: 1px solid #22355F; background: transparent; color: #C9D0E0; cursor: pointer; min-height: 44px; transition: background .4s, border-color .4s, color .4s; }
+.ab-steps li.on button { background: #1B2A4D; border-color: #3A4B7A; color: #F4F1EA; }
+.ab-steps b { display: block; font-size: 15px; color: #F4F1EA; margin-bottom: 2px; }
+.ab-steps button > span:last-child > span { font-size: 14px; line-height: 1.5; }
+.ab-n { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; font-size: 12px; font-weight: 700; margin-top: 1px; }
+.ab-steps li.on .ab-n { background: #F4F1EA; color: #0F1830; border-color: #F4F1EA; }
+.ab-src, .ab-small { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: #9AA6C2; }
+.ab-bar { margin-top: 22px; }
+.ab-track { position: relative; height: 14px; border-radius: 999px; background: #22355F; overflow: visible; }
+.ab-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; transition: width .8s ease; }
+.ab-who { position: absolute; top: -6px; bottom: -6px; width: 2px; background: #F4F1EA; }
+.ab-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 10px; font-size: 13px; color: #DCE1EC; }
+.ab-whol { display: inline-flex; align-items: center; gap: 6px; }
+.ab-whol i { display: inline-block; width: 2px; height: 14px; background: #F4F1EA; }
+.ab-today { margin-top: 22px; padding: 16px; border-radius: 14px; background: #F4F1EA; color: #1B2A49; }
+.ab-today p { margin: 0 0 10px; font-size: 15px; line-height: 1.5; }
+.ab-todayh { font-size: 12px !important; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A6072; margin: 0 0 4px !important; }
+.ab-today dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ab-today dt { font-size: 12px; color: #5A6072; }
+.ab-today dd { margin: 0; font-size: 14px; font-weight: 700; }
+@media (min-width: 900px) {
+  .ab { padding: 64px 48px; }
+  .ab-grid { grid-template-columns: 300px minmax(280px, 380px) 1fr; align-items: start; gap: 40px; }
+  .ab-num b { font-size: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { .ab-steps button, .ab-fill { transition: none; } }
