@@ -115,7 +115,7 @@ export default function Landing() {
 
       <header className="lp-top">
         <a className="brand" href="/"><span className="brand-mark" aria-hidden="true" /><span className="brand-name">EcoPulse</span><span className="brand-sub">Indonesia</span></a>
-        <nav className="lp-nav"><a href="/app">{t.nav.map}</a></nav>
+        <nav className="lp-nav"><a href="/hari-ini">{t.nav.today}</a><a href="/app">{t.nav.map}</a></nav>
         <div className="lang" role="group" aria-label="Language">
           <button aria-pressed={lang === 'en'} onClick={() => chooseLang('en')}>EN</button>
           <button aria-pressed={lang === 'id'} onClick={() => chooseLang('id')}>ID</button>

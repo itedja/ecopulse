@@ -83,7 +83,7 @@ export async function loadStory(id: number): Promise<{ story: Story | null; more
 
 export const L = {
   id: {
-    nav: { map: 'Peta langsung', get: 'Pasang aplikasi' },
+    nav: { today: 'Hari ini', map: 'Peta langsung', get: 'Pasang aplikasi' },
     live: 'LANGSUNG', updated: (m: number) => (m < 1 ? 'baru saja diperbarui' : m < 60 ? `diperbarui ${m} menit lalu` : `diperbarui ${Math.round(m / 60)} jam lalu`),
     h1: 'Lihat apa yang terjadi pada udara dan hutan Indonesia. Saat ini juga.',
     lede: 'Data satelit dan alat pemantau udara dari seluruh Indonesia. Udara diperbarui tiap 15 menit, titik api tiap 3 jam. Gratis, tanpa iklan.',
@@ -132,7 +132,7 @@ export const L = {
     disclaimer: 'Data otomatis dari sumber publik dan bisa terlambat atau keliru. Untuk keadaan darurat, hubungi 112.',
   },
   en: {
-    nav: { map: 'Live map', get: 'Get the app' },
+    nav: { today: 'Today', map: 'Live map', get: 'Get the app' },
     live: 'LIVE', updated: (m: number) => (m < 1 ? 'updated just now' : m < 60 ? `updated ${m} min ago` : `updated ${Math.round(m / 60)} h ago`),
     h1: "See what is happening to Indonesia's air and forests. Right now.",
     lede: 'Satellites and air monitors across Indonesia. Air updates every 15 minutes, fires every 3 hours. Free, no ads.',
