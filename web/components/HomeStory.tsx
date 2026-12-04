@@ -1,13 +1,13 @@
 'use client';
 // The home-page story: map fly-through (fires → forest loss → a satellite before/after → your city),
-// then the air dots. Nothing here loads until the reader scrolls near it, so the top of the page stays fast.
+// then what that air does to the body. Nothing here loads until the reader scrolls near it, so the top of the page stays fast.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { loadStory, pickCity, cleanest, S, type StoryData, type Lang } from '@/lib/story';
 import type { Step } from '@/components/StoryMap';
 
 const StoryMap = dynamic(() => import('@/components/StoryMap'), { ssr: false });
-const AirParticles = dynamic(() => import('@/components/AirParticles'), { ssr: false });
+const AirBody = dynamic(() => import('@/components/AirBody'), { ssr: false });
 const ForestReveal = dynamic(() => import('@/components/ForestReveal'), { ssr: false });
 
 export default function HomeStory({ lang }: { lang: Lang }) {
@@ -64,7 +64,7 @@ export default function HomeStory({ lang }: { lang: Lang }) {
         <>
           {steps.length > 0 && <StoryMap steps={steps} fires={data.firePoints} forest={data.mostForest?.clusters ?? []}
             cities={data.cities.map((c) => ({ lon: c.lon, lat: c.lat, aqi: c.aqi }))} label={t.eyebrow} />}
-          {city && <AirParticles city={city} other={clean} winds={data.wind} lang={lang} />}
+          {city && <AirBody city={city} other={clean} lang={lang} />}
         </>
       )}
     </div>
