@@ -109,3 +109,9 @@
   .ab-num b { font-size: 96px; }
 }
 @media (prefers-reduced-motion: reduce) { .ab-steps button, .ab-fill { transition: none; } }
+
+.ab-nat { position: absolute; top: -8px; bottom: -8px; width: 3px; background: #F0894F; border-radius: 2px; }
+.ab-legend { flex-direction: column; align-items: flex-start; }
+.ab-natl i { width: 3px !important; background: #F0894F !important; }
+.ab-natl a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.ab-vs { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: #F4F1EA; }

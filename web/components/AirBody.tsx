@@ -9,6 +9,10 @@ import { T } from '@/lib/i18n';
 import type { StoryCity, Lang } from '@/lib/story';
 
 const WHO_24H = 15;   // µg/m³, WHO global air quality guidelines 2021, PM2.5 24-hour level
+// Indonesia's own legal limit: PP 22/2021, Lampiran VII (Baku Mutu Udara Ambien), PM2.5, 24 jam = 55 µg/m³
+// (1 tahun = 15 µg/m³). Checked against the official State Secretariat copy on 4 Dec 2026.
+const NATIONAL_24H = 55;
+const NATIONAL_URL = 'https://jdih.setkab.go.id/puu/buka_puu/176367/Lampiran_VII_Salinan_PP_Nomor_22_Tahun_2021.pdf';
 
 const L = {
   id: {
@@ -19,8 +23,10 @@ const L = {
       { h: 'Aliran darah', b: 'Sebagian bisa masuk ke aliran darah dan berdampak pada jantung, otak (stroke), dan pernapasan.' },
     ],
     stepsSrc: 'Sumber: WHO, US EPA',
-    now: 'Sekarang', who: 'Pedoman WHO, rata-rata 24 jam',
-    whoNote: 'Angka sekarang adalah bacaan terbaru, bukan rata-rata 24 jam, jadi ini perbandingan kasar.',
+    now: 'Sekarang', who: 'Pedoman WHO, rata-rata 24 jam', national: 'Baku mutu nasional, rata-rata 24 jam',
+    nationalSrc: 'PP 22/2021, Lampiran VII',
+    above: 'Bacaan terbaru lebih tinggi dari angka baku mutu harian nasional.', below: 'Bacaan terbaru di bawah angka baku mutu harian nasional.',
+    whoNote: 'Angka sekarang adalah bacaan terbaru, bukan rata-rata 24 jam, jadi ini perbandingan kasar, bukan penilaian resmi. Bukan nasihat hukum.',
     today: 'Hari ini', exercise: 'Olahraga di luar', mask: 'Masker di luar',
     compare: (c: string) => `Bandingkan dengan ${c}`, back: 'Kembali', cleanestNote: 'udara terbersih yang terukur saat ini',
     stations: (n: number, of: number) => `${n} dari ${of} stasiun`,
@@ -35,8 +41,10 @@ const L = {
       { h: 'Bloodstream', b: 'Some can enter the bloodstream, affecting the heart, the brain (stroke) and breathing.' },
     ],
     stepsSrc: 'Sources: WHO, US EPA',
-    now: 'Now', who: 'WHO guideline, 24-hour average',
-    whoNote: 'The current figure is the latest reading, not a 24-hour average, so this is a rough comparison.',
+    now: 'Now', who: 'WHO guideline, 24-hour average', national: 'Indonesian legal standard, 24-hour average',
+    nationalSrc: 'PP 22/2021, Annex VII',
+    above: 'The latest reading is higher than the national daily standard.', below: 'The latest reading is below the national daily standard.',
+    whoNote: 'The current figure is the latest reading, not a 24-hour average, so this is a rough comparison, not an official assessment. Not legal advice.',
     today: 'Today', exercise: 'Exercise outside', mask: 'Mask outside',
     compare: (c: string) => `Compare with ${c}`, back: 'Back', cleanestNote: 'cleanest air measured right now',
     stations: (n: number, of: number) => `${n} of ${of} stations`,
@@ -169,7 +177,7 @@ export default function AirBody({ city, other, lang }: { city: StoryCity; other:
   }, []);
 
   const lit = (i: number) => (stage === i ? 1 : 0.28);
-  const max = Math.max(WHO_24H * 4, (shown.pm25 ?? 0) * 1.15);
+  const max = Math.max(NATIONAL_24H * 1.25, (shown.pm25 ?? 0) * 1.15);
   const pct = (v: number) => `${Math.min(100, (v / max) * 100)}%`;
 
   return (
@@ -232,12 +240,14 @@ export default function AirBody({ city, other, lang }: { city: StoryCity; other:
           </ol>
           <p className="ab-src">{t.stepsSrc}</p>
 
-          <div className="ab-bar" role="img" aria-label={`${t.now}: ${shown.pm25 != null ? fmt(shown.pm25) : '–'} µg/m³. ${t.who}: ${WHO_24H} µg/m³.`}>
-            <div className="ab-track"><span className="ab-fill" style={{ width: pct(shown.pm25 ?? 0), background: cat?.color }} /><span className="ab-who" style={{ left: pct(WHO_24H) }} /></div>
+          <div className="ab-bar" role="img" aria-label={`${t.now}: ${shown.pm25 != null ? fmt(shown.pm25) : '–'} µg/m³. ${t.who}: ${WHO_24H} µg/m³. ${t.national}: ${NATIONAL_24H} µg/m³.`}>
+            <div className="ab-track"><span className="ab-fill" style={{ width: pct(shown.pm25 ?? 0), background: cat?.color }} /><span className="ab-who" style={{ left: pct(WHO_24H) }} /><span className="ab-nat" style={{ left: pct(NATIONAL_24H) }} /></div>
             <div className="ab-legend">
               <span><b>{t.now}</b> {shown.pm25 != null ? fmt(shown.pm25) : '–'} µg/m³</span>
               <span className="ab-whol"><i /> {t.who}: {WHO_24H} µg/m³</span>
+              <span className="ab-whol ab-natl"><i /> {t.national}: {NATIONAL_24H} µg/m³ (<a href={NATIONAL_URL} target="_blank" rel="noopener noreferrer">{t.nationalSrc}</a>)</span>
             </div>
+            {shown.pm25 != null && <p className="ab-vs">{shown.pm25 > NATIONAL_24H ? t.above : t.below}</p>}
             <p className="ab-small">{t.whoNote}</p>
           </div>
 
@@ -249,7 +259,7 @@ export default function AirBody({ city, other, lang }: { city: StoryCity; other:
             </div>
           )}
           <p className="ab-small">{t.dotsNote} {t.disclaimer}</p>
-          <p className="ab-small">OpenAQ · World Air Quality Index Project · WHO · US EPA</p>
+          <p className="ab-small">OpenAQ · World Air Quality Index Project · WHO · US EPA · PP 22/2021</p>
         </div>
       </div>
     </section>
